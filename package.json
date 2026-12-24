@@ -1,0 +1,17 @@
+{
+  "name": "resume-website",
+  "private": true,
+  "prettier": {
+    "htmlWhitespaceSensitivity": "ignore"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "check": "wrangler deploy --dry-run",
+    "deploy": "wrangler deploy",
+    "format": "prettier --write \"public/**/*.{html,css,js}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2",
+    "wrangler": "^4.177.0"
+  }
+}

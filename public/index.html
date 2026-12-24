@@ -1,0 +1,517 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#191626" />
+    <title>Giuseppe Celentano | Software Engineer</title>
+    <meta
+      name="description"
+      content="Software engineer based in Parrish, Florida. Explore Giuseppe Celentano’s work with Java, Spring Boot, web applications, and infrastructure."
+    />
+    <link rel="icon" href="images/monogram.svg" />
+    <link
+      rel="preload"
+      href="fonts/outfit.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script defer src="js/main.js"></script>
+    <script defer src="js/landscape.js"></script>
+  </head>
+  <body id="top">
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M5 5h14v14" />
+      </symbol>
+
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 1.4a10.8 10.8 0 0 0-3.41 21.05c.54.1.74-.23.74-.52v-2.06c-3.02.65-3.66-1.28-3.66-1.28-.49-1.26-1.2-1.59-1.2-1.59-.98-.68.08-.66.08-.66 1.09.08 1.66 1.12 1.66 1.12.97 1.66 2.54 1.18 3.16.9.1-.7.38-1.18.69-1.45-2.41-.27-4.95-1.2-4.95-5.35 0-1.18.42-2.15 1.12-2.9-.11-.27-.49-1.37.11-2.86 0 0 .91-.29 2.98 1.11a10.29 10.29 0 0 1 5.43 0c2.07-1.4 2.98-1.11 2.98-1.11.6 1.49.22 2.59.11 2.86.7.75 1.12 1.72 1.12 2.9 0 4.16-2.54 5.07-4.96 5.34.39.34.74 1 .74 2.02v3.01c0 .29.2.63.75.52A10.8 10.8 0 0 0 12 1.4Z"
+        />
+      </symbol>
+      <symbol id="linkedin" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          fill-rule="evenodd"
+          d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1.1 7.5v9.4h3V9.5Zm1.5-4.7a1.73 1.73 0 1 0 0 3.46 1.73 1.73 0 0 0 0-3.46Zm3.65 4.7v9.4h2.93v-4.65c0-1.32.26-2.59 1.9-2.59 1.61 0 1.63 1.5 1.63 2.68v4.56h2.92v-5.14c0-2.51-.54-4.5-3.51-4.5a3.08 3.08 0 0 0-2.8 1.53h-.04V9.5Z"
+        />
+      </symbol>
+    </svg>
+
+    <div class="sky">
+      <div class="scenery" aria-hidden="true">
+        <canvas id="horizon"></canvas>
+        <div class="laptop"><img src="images/laptop.svg" alt="" /></div>
+      </div>
+      <header class="wrap">
+        <a class="logo" href="#top" aria-label="Giuseppe Celentano, home">
+          <img src="images/monogram.svg" alt="" width="68" height="46" />
+        </a>
+        <a
+          class="social"
+          href="https://github.com/Giuseppe1477"
+          aria-label="GitHub"
+        >
+          <svg aria-hidden="true"><use href="#github" /></svg>
+        </a>
+        <a
+          class="social"
+          href="https://www.linkedin.com/in/giuseppe-celentano/"
+          aria-label="LinkedIn"
+        >
+          <svg aria-hidden="true"><use href="#linkedin" /></svg>
+        </a>
+        <a class="pill contact" href="#contact">
+          Get in touch
+          <svg aria-hidden="true"><use href="#arrow" /></svg>
+        </a>
+      </header>
+      <section class="intro wrap" aria-labelledby="name">
+        <div class="role">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 1Q13 11 23 12 13 13 12 23 11 13 1 12 11 11 12 1Z" />
+          </svg>
+          Software Engineer
+        </div>
+        <h1 id="name">
+          Giuseppe
+          <span>Celentano</span>
+        </h1>
+        <p>
+          At VES LLC, I build Java services that help applications read and
+          write data quickly and reliably.
+        </p>
+        <div class="actions">
+          <a
+            class="pill primary"
+            href="Giuseppe-Celentano-Resume.pdf"
+            target="_blank"
+            rel="noopener"
+            aria-label="View résumé (PDF, opens in a new tab)"
+          >
+            View résumé
+            <svg aria-hidden="true"><use href="#arrow" /></svg>
+          </a>
+          <a class="pill secondary" href="#projects">
+            View projects
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4v16m-7-7 7 7 7-7" />
+            </svg>
+          </a>
+        </div>
+      </section>
+    </div>
+    <main class="wrap" id="work">
+      <div class="toolbar">
+        <nav class="categories" aria-label="Portfolio sections">
+          <a href="#experience">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 7h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V9q0-2 2-2ZM8 7V4h8v3M2 12q10 4 20 0M12 13v3"
+              />
+            </svg>
+            Career
+          </a>
+          <a href="#projects">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m12 2 10 5-10 5L2 7Zm-10 10 10 5 10-5M2 17l10 5 10-5" />
+            </svg>
+            Projects
+          </a>
+          <a href="#education">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m1 9 11-5 11 5-11 5ZM5 11v6q7 6 14 0v-6M23 9v7" />
+            </svg>
+            Education
+          </a>
+        </nav>
+        <span class="location">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0"
+            />
+          </svg>
+          Parrish, FL
+        </span>
+      </div>
+      <section id="experience" tabindex="-1">
+        <h2>Career</h2>
+        <div class="collection">
+          <nav class="choices" aria-label="Choose a role">
+            <a href="#ves">
+              <span class="emblem violet">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 5l9 15L21 5h-5l-4 7-4-7Z" />
+                </svg>
+              </span>
+              <span>
+                <b>VES LLC</b>
+                <small>Journeyman Software Engineer</small>
+              </span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 6 6 6-6 6" />
+              </svg>
+            </a>
+            <a href="#dod">
+              <span class="emblem blue">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6ZM8 12l3 3 5-6" />
+                </svg>
+              </span>
+              <span>
+                <b>Department of Defense</b>
+                <small>Software Engineer</small>
+              </span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 6 6 6-6 6" />
+              </svg>
+            </a>
+            <a href="#testing">
+              <span class="emblem blue">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6ZM8 12l3 3 5-6" />
+                </svg>
+              </span>
+              <span>
+                <b>Department of Defense</b>
+                <small>Test Automation &amp; DevOps Engineer</small>
+              </span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 6 6 6-6 6" />
+              </svg>
+            </a>
+            <a href="#prudential">
+              <span class="emblem peach">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 19 9 7l3 5 3-7 7 14ZM10 19l5-8" />
+                </svg>
+              </span>
+              <span>
+                <b>Prudential Financial</b>
+                <small>Python Developer</small>
+              </span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 6 6 6-6 6" />
+              </svg>
+            </a>
+          </nav>
+          <div class="entries">
+            <article id="ves" tabindex="-1">
+              <div class="byline">
+                VES LLC
+                <span>·</span>
+                Oct 2025 – Present
+              </div>
+              <h3>Journeyman Software Engineer</h3>
+              <p>
+                I work on both sides of our database API, from the Java client
+                that sends requests to the Spring Boot service that processes
+                them.
+              </p>
+              <ul>
+                <li>
+                  Reworked thread pools in the client and service, cutting
+                  request times by about 40%.
+                </li>
+                <li>Resolved deadlocks and improved bulk reads and writes.</li>
+                <li>
+                  Built a Gradle plugin to generate data transfer objects and
+                  entities, and helped another team integrate a Spring Data JPA
+                  microservice.
+                </li>
+              </ul>
+              <div class="tags">
+                <span>Java</span>
+                <span>Spring Boot</span>
+                <span>Hibernate</span>
+                <span>PostgreSQL</span>
+                <span>Gradle</span>
+              </div>
+            </article>
+            <article id="dod" tabindex="-1">
+              <div class="byline">
+                Department of Defense
+                <span>·</span>
+                Aug 2023 – Sep 2025
+              </div>
+              <h3>Software Engineer</h3>
+              <p>
+                I worked on logistics software that kept inventory records in
+                sync across servers for U.S. military branches and coalition
+                partners.
+              </p>
+              <ul>
+                <li>
+                  Helped design the AngularJS front end, developed Java APIs,
+                  and worked on the Node.js middleware.
+                </li>
+                <li>
+                  Set up and maintained Red Hat Enterprise Linux 7 servers and
+                  deployed software to them.
+                </li>
+                <li>
+                  Packaged services for Kubernetes with Helm and supported
+                  deployments during field exercises.
+                </li>
+              </ul>
+              <div class="tags">
+                <span>Java</span>
+                <span>AngularJS</span>
+                <span>Node.js</span>
+                <span>Kafka</span>
+                <span>RHEL 7</span>
+                <span>Kubernetes</span>
+                <span>Helm</span>
+              </div>
+            </article>
+            <article id="testing" tabindex="-1">
+              <div class="byline">
+                Department of Defense
+                <span>·</span>
+                Nov 2022 – Aug 2023
+              </div>
+              <h3>Test Automation &amp; DevOps Engineer</h3>
+              <p>
+                At Picatinny Arsenal, I wrote automated tests and deployment
+                scripts to help teams verify and release software.
+              </p>
+              <ul>
+                <li>
+                  Built automated browser tests in Java using Selenium and
+                  TestNG.
+                </li>
+                <li>
+                  Automated builds and software deployments with Python and
+                  Bash.
+                </li>
+                <li>
+                  Connected servers and troubleshot software during
+                  multinational exercises, including Talisman Sabre.
+                </li>
+              </ul>
+              <div class="tags">
+                <span>Java</span>
+                <span>TestNG</span>
+                <span>Selenium</span>
+                <span>Python</span>
+                <span>Bash</span>
+                <span>Linux</span>
+              </div>
+            </article>
+            <article id="prudential" tabindex="-1">
+              <div class="byline">
+                Prudential Financial
+                <span>·</span>
+                Jan 2022 – May 2022
+              </div>
+              <h3>Python Developer</h3>
+              <p>
+                For my NJIT capstone, I rewrote an actuarial model in Python for
+                Prudential Financial.
+              </p>
+              <ul>
+                <li>
+                  Reduced the codebase from more than 10,000 lines to 2,500 and
+                  improved execution speed by 20%.
+                </li>
+                <li>Won first place at the NJIT Capstone Project Showcase.</li>
+              </ul>
+              <div class="tags">
+                <span>Python</span>
+                <span>C#</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="projects" tabindex="-1">
+        <h2>Projects</h2>
+        <div class="collection">
+          <nav class="choices" aria-label="Choose a project">
+            <a href="#plants">
+              <span class="emblem green">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M4 21Q6 14 15 9M6 17C2 6 12 6 21 3c-1 12-4 17-15 14Z"
+                  />
+                </svg>
+              </span>
+              <span>
+                <b>MyNativePlantList</b>
+                <small>Contract work</small>
+              </span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 6 6 6-6 6" />
+              </svg>
+            </a>
+            <a href="#homelab">
+              <span class="emblem peach">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 10l9-7 9 7v10H3ZM9 20v-7h6v7" />
+                </svg>
+              </span>
+              <span>
+                <b>Homelab</b>
+                <small>Personal project</small>
+              </span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 6 6 6-6 6" />
+              </svg>
+            </a>
+          </nav>
+          <div class="entries">
+            <article id="plants" tabindex="-1">
+              <div class="byline">Contract work</div>
+              <h3>MyNativePlantList</h3>
+              <p>
+                A client hired me to build a search tool for native plants.
+                Gardeners enter a ZIP code to find species native to their area,
+                then filter the results by flower color or plant type.
+              </p>
+              <ul>
+                <li>
+                  Used PostGIS to match ZIP code areas to ecoregions and queried
+                  plant records in PostgreSQL on Amazon RDS.
+                </li>
+                <li>
+                  Deployed the FastAPI service on AWS Fargate with ECS. VPC
+                  endpoints connect the service to AWS from private subnets.
+                </li>
+                <li>
+                  Served the front end from S3 through CloudFront and configured
+                  rate limits with AWS WAF.
+                </li>
+              </ul>
+              <div class="tags">
+                <span>FastAPI</span>
+                <span>PostGIS</span>
+                <span>PostgreSQL</span>
+                <span>AWS</span>
+              </div>
+              <a class="visit" href="https://www.mynativeplantlist.com/">
+                Visit MyNativePlantList.com
+                <svg aria-hidden="true"><use href="#arrow" /></svg>
+              </a>
+            </article>
+            <article id="homelab" tabindex="-1">
+              <div class="byline">Personal project</div>
+              <h3>Homelab</h3>
+              <p>
+                I run a media server at home on a Rocky Linux 8 virtual machine.
+                I use Docker Compose to manage four services together while
+                keeping each in its own container.
+              </p>
+              <ul>
+                <li>
+                  Host the virtual machine in VMware Workstation on Windows 11
+                  Pro.
+                </li>
+                <li>Use Seerr to manage requests and Plex to stream media.</li>
+                <li>
+                  Monitor the system with Grafana and route web traffic through
+                  NGINX.
+                </li>
+              </ul>
+              <div class="tags">
+                <span>Rocky Linux 8</span>
+                <span>VMware</span>
+                <span>Docker Compose</span>
+                <span>Grafana</span>
+                <span>NGINX</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="education" tabindex="-1">
+        <h2>Education &amp; credentials</h2>
+        <div class="credentials">
+          <div>
+            <span class="emblem violet">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m1 9 11-5 11 5-11 5ZM5 11v6q7 6 14 0v-6M23 9v7" />
+              </svg>
+            </span>
+            <div>
+              <h3>B.S. in Computer Science, cum laude</h3>
+              New Jersey Institute of Technology · 2022
+            </div>
+          </div>
+          <div>
+            <span class="emblem green">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 3h14v14H5ZM9 8h6m-6 4h3m-3 5v5l3-2 3 2v-5" />
+              </svg>
+            </span>
+            <div>
+              <h3>Information Security Certificate</h3>
+              County College of Morris · 2020
+            </div>
+          </div>
+          <div>
+            <span class="emblem blue">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6ZM8 12l3 3 5-6" />
+              </svg>
+            </span>
+            <div>
+              <h3>Active Secret clearance</h3>
+              U.S. Department of Defense
+            </div>
+          </div>
+          <div>
+            <span class="emblem peach">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M6 9a6 6 0 1 0 12 0A6 6 0 1 0 6 9ZM8 14l-2 8 6-3 6 3-2-8"
+                />
+              </svg>
+            </span>
+            <div>
+              <h3>Eagle Scout</h3>
+              Boy Scouts of America
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Get in touch</h2>
+        <address>
+          <span class="mobile-location">Parrish, FL</span>
+          <a href="mailto:joseph@thecelentanos.com">joseph@thecelentanos.com</a>
+          <a href="tel:+19739459616">973-945-9616</a>
+          <a href="https://www.linkedin.com/in/giuseppe-celentano/">
+            LinkedIn
+            <svg aria-hidden="true"><use href="#arrow" /></svg>
+          </a>
+          <a href="https://github.com/Giuseppe1477">
+            GitHub
+            <svg aria-hidden="true"><use href="#arrow" /></svg>
+          </a>
+          <a
+            href="Giuseppe-Celentano-Resume.pdf"
+            target="_blank"
+            rel="noopener"
+            aria-label="View résumé (PDF, opens in a new tab)"
+          >
+            View résumé
+            <svg aria-hidden="true"><use href="#arrow" /></svg>
+          </a>
+        </address>
+        <a class="back" href="#top" aria-label="Back to top">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M12 20V4m-7 7 7-7 7 7" />
+          </svg>
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>

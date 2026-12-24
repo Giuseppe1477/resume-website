@@ -1,0 +1,104 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <defs>
+    <linearGradient id="case" x2="1" y2=".7">
+      <stop stop-color="#ffe4ba"/>
+      <stop offset=".25" stop-color="#eb9c92"/>
+      <stop offset=".55" stop-color="#8e6089"/>
+      <stop offset="1" stop-color="#4e4169"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".9" y2=".65">
+      <stop stop-color="#6a4773"/>
+      <stop offset=".44" stop-color="#3b2f59"/>
+      <stop offset="1" stop-color="#261e40"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="1" y2="1">
+      <stop stop-color="#ffd0a9"/>
+      <stop offset=".48" stop-color="#ffb2ae"/>
+      <stop offset="1" stop-color="#76659f"/>
+    </linearGradient>
+    <radialGradient id="sunlight" cx="0" cy=".92" r=".84">
+      <stop stop-color="#ffa578" stop-opacity=".68"/>
+      <stop offset=".42" stop-color="#e1708b" stop-opacity=".21"/>
+      <stop offset="1" stop-color="#c46cba" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="reflection" x2=".1" y2="1">
+      <stop stop-color="#fedaee" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#d4a7e3" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="aluminum" x2=".8" y2=".65">
+      <stop stop-color="#f5ac93"/>
+      <stop offset=".32" stop-color="#a66982"/>
+      <stop offset=".74" stop-color="#7e5b81"/>
+      <stop offset="1" stop-color="#45345d"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#985672"/>
+      <stop offset=".15" stop-color="#744260"/>
+      <stop offset=".76" stop-color="#442c50"/>
+      <stop offset="1" stop-color="#2b203e"/>
+    </linearGradient>
+    <linearGradient id="keys" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#493350"/><stop offset="1" stop-color="#271e38"/>
+    </linearGradient>
+    <clipPath id="display"><rect x="10" y="12" width="372" height="236" rx="6"/></clipPath>
+    <path id="key" d="M0 0h21v19H0z" fill="url(#keys)" stroke="#b782a0" stroke-opacity=".42"/>
+    <g id="row">
+      <use href="#key"/><use href="#key" x="24"/><use href="#key" x="48"/><use href="#key" x="72"/>
+      <use href="#key" x="96"/><use href="#key" x="120"/><use href="#key" x="144"/><use href="#key" x="168"/>
+      <use href="#key" x="192"/><use href="#key" x="216"/><use href="#key" x="240"/><use href="#key" x="264"/>
+      <use href="#key" x="288"/>
+    </g>
+  </defs>
+  <!-- Display and bezel -->
+  <g transform="matrix(1 .115 -.15 1 208 14)">
+    <rect x="4" y="-1" width="392" height="262" rx="13" fill="url(#case)"/>
+    <rect width="392" height="262" rx="13" fill="#221b35" stroke="url(#rim)" stroke-width="2"/>
+    <circle cx="196" cy="6.5" r="1.7" fill="#705878"/>
+    <g clip-path="url(#display)">
+      <rect x="10" y="12" width="372" height="236" fill="url(#glass)"/>
+      <path d="M10 12h372v21H10Z" fill="#bda0e8" opacity=".12"/>
+      <circle cx="23" cy="22.5" r="3" fill="#f69e8e"/>
+      <circle cx="33" cy="22.5" r="3" fill="#ffd5a4"/>
+      <circle cx="43" cy="22.5" r="3" fill="#aa9ce5"/>
+      <path d="M10 33h78v215H10Z" fill="#241c37" opacity=".38"/>
+      <g stroke-linecap="round" stroke-width="4" stroke="#c3aadf" opacity=".45">
+        <path d="M23 49h32m-26 12h30m-30 12h42m-42 12h25m-31 17h40m-34 12h30m-30 12h36m-36 12h26m-26 12h41m-47 17h34m-28 12h37"/>
+      </g>
+      <path d="M10 78h78v14H10Z" fill="#dcc3ff" opacity=".12"/>
+      <!-- Syntax tokens on the editor surface -->
+      <g stroke-width="5" stroke-linecap="round" opacity=".86">
+        <path d="M109 51h18m-18 26h25m-12 13h16m-3 39h28m-28 13h16m-29 39h25m-12 13h20" stroke="#ffa796"/>
+        <path d="M137 51h52m-80 13h33m3 13h36m-35 13h28m-52 13h42m-29 13h30m7 13h43m-54 13h33m-59 13h11m-24 13h11m24 13h29m-22 13h54m-96 13h10m-23 13h10" stroke="#c7a2ff"/>
+        <path d="M199 51h18m-65 13h30m10 13h43m-51 13h57m-66 13h23m-23 13h69m-19 13h25m-45 13h31m-80 13h39m2 26h55m-24 13h22" stroke="#ffcc9b"/>
+        <path d="M192 64h16m37 13h40m-33 13h17m-61 13h24m22 13h29m-23 13h51m-65 13h22m-63 13h24m33 26h16" stroke="#a197dc"/>
+      </g>
+      <path d="M260 189v10" stroke="#ffebb9" stroke-width="2"/>
+      <path d="M10 12h372v236H10z" fill="url(#sunlight)"/>
+      <path d="M320 12h62v236H192Z" fill="url(#reflection)"/>
+      <path fill="#b776b3" opacity=".12" d="m151 248 77-32 11 2 15-6 13 2 48-30 18 7 32-20 17 4v73Z"/>
+      <path fill="#291d48" opacity=".36" d="m215 248 44-11 19-14 18-4 22-18 15 3 35-20 14 3v61Z"/>
+      <path d="M10 244h372" stroke="#bda5fc" stroke-opacity=".26" stroke-width="8"/>
+    </g>
+    <path d="M20 257h352" stroke="#100e1c" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <!-- The deck is projected on its own plane so the rows meet the hinge. -->
+  <g transform="matrix(1 .115 0 1 169 276)">
+    <path d="M-139 80v7q1 6 10 7h368q11 0 19-4l131-76q5-3 4-13L247 78Z" fill="#211931"/>
+    <path d="M-139 80v7q1 6 10 7h368q8 0 14-2l1-11Z" fill="url(#edge)"/>
+    <path d="m267 80 24-14m37-21 11-6m7-4 12-7" stroke="#100f1b" stroke-width="3.6" stroke-linecap="round"/>
+    <g transform="matrix(1 0 -.54 .313 0 0)">
+      <rect width="392" height="262" rx="13" fill="url(#aluminum)" stroke="url(#case)" stroke-width="3"/>
+      <rect x="22" y="16" width="348" height="142" rx="8" fill="#30233e" stroke="#f4b6b2" stroke-opacity=".54" stroke-width="2"/>
+      <g transform="translate(26 21)">
+        <use href="#row"/><use href="#key" x="312"/>
+        <use href="#row" y="23" x="8"/><use href="#row" y="46" x="16"/>
+        <use href="#row" y="69" x="21"/><use href="#row" y="92" x="11"/>
+        <path d="M0 115h25v17H0zm28 0h24v17H28zm27 0h28v17H55zm31 0h144v17H86zm147 0h23v17h-23zm26 0h21v17h-21zm24 0h21v17h-21zm24 0h26v17h-26z" fill="#231932"/>
+      </g>
+      <rect x="128" y="168" width="136" height="82" rx="7" stroke="#ecb3bf" stroke-opacity=".49" stroke-width="2" fill="#312342" fill-opacity=".19"/>
+      <rect width="392" height="262" rx="13" fill="url(#sunlight)" opacity=".5"/>
+    </g>
+    <path d="M-130 82h369q9 0 15-3l134-77" stroke="url(#rim)" stroke-width="1.7"/>
+    <path d="M18 82q2 5 8 5h59q5 0 8-5Z" fill="#382239"/>
+  </g>
+</svg>
