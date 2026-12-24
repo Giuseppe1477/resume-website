@@ -5,12 +5,16 @@
     "htmlWhitespaceSensitivity": "ignore"
   },
   "scripts": {
+    "start": "node scripts/preview.mjs start",
+    "stop": "node scripts/preview.mjs stop",
+    "zip": "node scripts/zip.mjs",
     "dev": "wrangler dev",
     "check": "wrangler deploy --dry-run",
     "deploy": "wrangler deploy",
     "format": "prettier --write \"public/**/*.{html,css,js}\""
   },
   "devDependencies": {
+    "fflate": "^0.8.4",
     "prettier": "^3.6.2",
     "wrangler": "^4.177.0"
   }

@@ -4,14 +4,15 @@ Cloudflare Workers serves the files in `public/` as [static assets](https://deve
 
 ## Local development
 
-Use Node.js 24 with npm. From the repository root, run
+Use Node.js 24 with npm. Run `npm ci` once from the repository root to install dependencies.
 
-```sh
-npm ci
-npm run dev
-```
+| Command | What it does |
+| --- | --- |
+| `npm start` | Starts Wrangler in the background at [http://127.0.0.1:8787](http://127.0.0.1:8787) and returns control to the terminal. |
+| `npm stop` | Stops the background preview started from this checkout. |
+| `npm run dev` | Runs Wrangler in the foreground with live logs. Press Ctrl+C in that terminal to stop it. |
 
-Open the local URL printed by Wrangler. Edit the files in `public/` directly.
+Use one preview mode at a time. Edit files in `public/` and refresh the browser to see changes. Background logs are in `.wrangler/preview.log`.
 
 | Path | Contents |
 | --- | --- |
@@ -31,7 +32,9 @@ Run `npm run format` to format the HTML, CSS, and JavaScript. Run `npm run check
 
 ## Deployment
 
-For a manual deployment, sign in with `npx wrangler login` and run `npm run deploy`.
+To publish to the configured Cloudflare Worker, sign in with `npx wrangler login` and run `npm run deploy`. Wrangler uploads `public/` directly.
+
+To package the site for a ZIP upload such as [Cloudflare Pages Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/), run `npm run zip`. This replaces `dist/resume-website.zip` with the current contents of `public/`, including `index.html` and `_headers` at the archive root. Creating the ZIP does not publish anything.
 
 For [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/), connect the Git repository in Cloudflare and use these settings.
 
