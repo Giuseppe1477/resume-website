@@ -19,7 +19,7 @@ Use one preview mode at a time. Edit files in `public/` and refresh the browser 
 | `public/index.html` | Page content and links |
 | `public/css/style.css` | Layout, typography, and responsive styles |
 | `public/js/main.js` | Section navigation, keyboard controls, and links to individual roles and projects |
-| `public/js/landscape.js` | Star field, mountain layers, and pointer movement |
+| `public/js/computer.js` | Subtle pointer movement for the computer in the hero |
 | `public/fonts/` | Local fonts and their licenses |
 | `public/images/` | Site illustrations |
 | `public/Giuseppe-Celentano-Resume.pdf` | Résumé that opens in a new browser tab |
@@ -29,6 +29,12 @@ Use one preview mode at a time. Edit files in `public/` and refresh the browser 
 Replace the PDF in place to keep existing résumé links working. Keep private files outside `public/`.
 
 Run `npm run format` to format the HTML, CSS, and JavaScript. Run `npm run check` for a Wrangler deployment dry run.
+
+## Computer screen
+
+Click the computer screen and type `help` at the `guest@local:~$` prompt. Use **Expand** or `zoom` to see more text at the same font size. The shell and its read-only filesystem run entirely in the browser. Portfolio text comes from this page’s HTML.
+
+See the [terminal guide](docs/terminal.md) for commands, Easter eggs, monitor calibration, optional story setup, licenses and browser tests. The interpreter and the separately supplied Zork I story load only on launch.
 
 ## Deployment
 

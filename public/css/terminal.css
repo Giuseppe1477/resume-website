@@ -1,0 +1,390 @@
+/* computer.svg is front-facing. All five values are in its 600 × 450 viewBox. */
+.screen {
+  --x: 66;
+  --y: 26;
+  --w: 428;
+  --h: 304;
+  --radius: 21;
+  position: absolute;
+  left: calc(var(--x) / 600 * 100%);
+  top: calc(var(--y) / 450 * 100%);
+  width: calc(var(--w) / 600 * 100%);
+  height: calc(var(--h) / 450 * 100%);
+  border-radius: calc(var(--radius) / var(--w) * 100%) /
+    calc(var(--radius) / var(--h) * 100%);
+  overflow: hidden;
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  --glass: #020805;
+  --ink: #50f780;
+  --bright: #b3ffca;
+  --muted: #38cd70;
+  --directory: #7ee4ff;
+  --exec: #ffe685;
+  --error: #ff958f;
+  --rule: color-mix(in srgb, var(--ink) 28%, transparent);
+  /* Always size type against the original glass, even when zoomed. */
+  --embedded: calc(var(--computer-width) * var(--w) / 600);
+  --type-size: clamp(
+    min(13px, var(--embedded) * 0.0475),
+    var(--embedded) * 0.041,
+    19px
+  );
+  background: var(--glass);
+  color: var(--ink);
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.screen[data-theme="amber"] {
+  --glass: #100901;
+  --ink: #ffbf55;
+  --bright: #ffebbe;
+  --muted: #df993c;
+  --directory: #ffe589;
+  --exec: #ff9e79;
+}
+.screen[data-theme="white"] {
+  --glass: #080b10;
+  --ink: #e5eaf0;
+  --bright: white;
+  --muted: #acb7c7;
+  --directory: #9ed9ff;
+  --exec: #aaf4c6;
+}
+.screen > * {
+  font:
+    400 var(--type-size)/1.35 Consolas,
+    "Liberation Mono",
+    monospace;
+}
+.screen button,
+.screen :is(input, textarea) {
+  font: inherit;
+  color: inherit;
+  text-shadow: inherit;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  border-radius: 0;
+}
+.screen button {
+  cursor: pointer;
+  text-align: left;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  transition: none;
+  touch-action: manipulation;
+}
+.screen button:is(:hover, :focus-visible) {
+  background: var(--rule);
+  color: var(--bright);
+  outline: 1px solid var(--muted);
+  outline-offset: 0;
+}
+.monitor-bar,
+#zoom,
+.command-line,
+.app-bar {
+  display: flex;
+  align-items: center;
+}
+.monitor-bar {
+  flex: none;
+  margin: 2.5cqw 5cqw 0;
+  padding-bottom: 1.4cqw;
+  border-bottom: 1px dashed var(--rule);
+  justify-content: space-between;
+  color: var(--bright);
+}
+.monitor-bar strong::before {
+  content: "";
+  display: inline-block;
+  width: 1.05em;
+  height: 0.7em;
+  margin: 0 0.65em 0 0.15em;
+  transform: skewX(-23deg);
+  background: linear-gradient(
+    90deg,
+    var(--muted) 26%,
+    transparent 26% 37%,
+    var(--ink) 37% 63%,
+    transparent 63% 74%,
+    var(--bright) 74%
+  );
+}
+#zoom {
+  gap: 0.45em;
+  font-size: 0.92em;
+  color: var(--ink);
+  min-height: 1.85em;
+  padding: 0 0.25em;
+}
+#terminal,
+.app-output {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+  padding: 2.6cqw 5cqw 3cqw;
+  flex: 1;
+  overflow-wrap: anywhere;
+  overflow-anchor: none;
+}
+#output > div:not(.welcome),
+.app-output {
+  white-space: pre-wrap;
+}
+.welcome {
+  color: var(--bright);
+  margin-bottom: 0.65em;
+}
+.hint {
+  color: var(--muted);
+  margin-bottom: 0.52em;
+  font-size: 0.94em;
+}
+.welcome dl {
+  display: grid;
+  grid-template-columns: 10ch 1fr;
+  margin: 0;
+  line-height: 1.56;
+}
+.welcome dt {
+  font-weight: bold;
+  color: var(--ink);
+}
+.welcome dd {
+  margin: 0;
+}
+#prompt,
+.prompt {
+  color: var(--ink);
+  font-weight: bold;
+}
+.command-line {
+  flex-wrap: wrap;
+  gap: 0 1ch;
+}
+.command-line label {
+  flex: 1 0 6ch;
+  min-width: 0;
+  position: relative;
+}
+.screen :is(input, textarea) {
+  display: block;
+  width: 100%;
+  color: var(--bright);
+  outline: none;
+  caret-color: var(--ink);
+}
+#terminal .command-line {
+  align-items: baseline;
+}
+#terminal .command-line label {
+  flex: 1 1 auto;
+  min-width: min(100%, 6ch);
+  max-width: 100%;
+}
+#terminal .command-line label::before {
+  display: block;
+  content: attr(data-draft) " ";
+  visibility: hidden;
+}
+#terminal .command-line label::before,
+#command {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+#command {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  overflow: hidden;
+  resize: none;
+}
+.command-line:focus-within {
+  box-shadow: 0 1px var(--rule);
+}
+.command-line label:has(:placeholder-shown)::after {
+  content: "";
+  position: absolute;
+  top: 0.12em;
+  left: 0;
+  width: 1ch;
+  height: 1.08em;
+  background: var(--ink);
+  pointer-events: none;
+  animation: blink 1.15s steps(1) infinite;
+}
+@keyframes blink {
+  60% {
+    opacity: 0;
+  }
+}
+.screen :placeholder-shown {
+  caret-color: transparent;
+}
+.screen .directory {
+  color: var(--directory);
+  font-weight: bold;
+}
+.screen .executable {
+  color: var(--exec);
+  font-weight: bold;
+}
+.screen .error {
+  color: var(--error);
+}
+.screen .muted {
+  color: var(--muted);
+}
+.screen .bright {
+  color: var(--bright);
+}
+.screen .category {
+  color: var(--directory);
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px dashed var(--rule);
+  margin: 0.55em 0 0.15em;
+}
+.screen .echo {
+  margin-top: 0.45em;
+  color: var(--bright);
+}
+#output:not(:empty) + .command-line {
+  margin-top: 0.4em;
+}
+
+html:has(.station.expanded) {
+  overflow: hidden;
+}
+.hero:has(.station.expanded) {
+  z-index: 10;
+}
+.station.expanded {
+  position: fixed;
+  z-index: 10;
+  inset: var(--top, 0) 0 auto;
+  height: var(--view, 100dvh);
+  background: #0c0819e8;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  cursor: zoom-out;
+}
+.expanded .computer {
+  position: relative;
+  inset: auto;
+  width: min(96cqw, 126cqh, 1300px);
+  height: auto;
+  aspect-ratio: 4/3;
+  transform: none;
+  translate: none;
+  transition: none;
+  animation: none;
+  cursor: default;
+}
+@container (width < 690px) or (height < 570px) {
+  .expanded .computer {
+    background: none;
+    width: min(97cqw, 900px);
+    height: 96cqh;
+    aspect-ratio: auto;
+  }
+  .expanded .screen {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    box-shadow: inset 0 0 0 1px var(--rule);
+  }
+}
+@container (aspect-ratio > 3/2) {
+  .monitor-bar {
+    margin-top: 4px;
+    padding-bottom: 2px;
+  }
+  #terminal,
+  .app-output {
+    padding-block: 6px;
+  }
+}
+@container (width < 310px) {
+  .monitor-bar {
+    margin-top: 1.8cqw;
+    padding-bottom: 0.5cqw;
+  }
+  .greeting {
+    display: none;
+  }
+  .hint {
+    margin-bottom: 0.17em;
+  }
+  .welcome {
+    margin-bottom: 0.24em;
+  }
+  .welcome dl {
+    grid-template-columns: 9ch 1fr;
+    line-height: 1.65;
+  }
+  #terminal {
+    padding-top: 1.5cqw;
+  }
+}
+@media (pointer: coarse) {
+  .command-line label:focus-within {
+    font-size: max(16px, 1em);
+  }
+}
+.station.used .computer {
+  animation: none;
+}
+@media print {
+  .station {
+    display: none !important;
+  }
+}
+
+#application {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+.app-bar {
+  flex: none;
+  font-size: 0.9em;
+  margin: 0 5cqw;
+  justify-content: space-between;
+  gap: 1ch;
+}
+.app-bar button {
+  flex: none;
+  text-decoration: underline;
+  color: var(--bright);
+  min-height: 1.9em;
+}
+#application .command-line {
+  padding: 0 5cqw 3cqw;
+}
+.app-output {
+  position: relative;
+  padding-block: 0 0.4em;
+}
+.app-output div + div {
+  margin-top: 0.55em;
+}
+.app-output canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.app-output:has(canvas) {
+  padding: 0;
+}
