@@ -1,17 +1,17 @@
 # Giuseppe Linux
 
-Click a command on the computer or focus the glass and type `help`. Try `ls`, then choose a directory and list its contents. On touch devices, **ls** and **help** appear beside the idle prompt after the first command. Use **Expand** or `zoom` for a closer view. Minimize with **Minimize**, `zoom`, Escape or a click on the backdrop. In an app, Escape returns to the shell first.
+Click or tap the glass to focus the `guest@local:~$` prompt and type `help`. Try `ls`, `cd Documents` and `cat skills.txt`. Command examples and filenames are selectable text. Use **Expand** or `zoom` to fit more rows and columns at the same font size. Minimize with **Minimize**, `zoom`, Escape or a click on the backdrop. In an app, Escape returns to the shell first.
 
 The terminal runs in the page. It never starts a system shell. Navigation, the résumé PDF, printable content and the public contact links also work independently of it.
 
-[Desktop](screenshots/1440-embedded.png) · [Expanded neofetch](screenshots/neofetch.png) · [Phone](screenshots/390-embedded.png) · [Expanded phone](screenshots/390-expanded.png)
+[Desktop](screenshots/1440-embedded.png) · [Expanded help](screenshots/help.png) · [Phone](screenshots/390-embedded.png) · [Expanded phone](screenshots/390-expanded.png)
 
 ## Files changed
 
 | Path | Change |
 | --- | --- |
 | `public/index.html`, `public/css/style.css`, `public/js/computer.js` | Replaced the static preview, moved display styling out of the layout and paused pointer movement during interaction. The existing computer SVG is unchanged. |
-| `public/css/terminal.css` | Added calibration, palette, CRT effects, controls and responsive expansion. |
+| `public/css/terminal.css` | Added calibration, palettes, wrapped input, controls and responsive expansion. |
 | `public/js/terminal/terminal.js`, `commands.js`, `filesystem.js`, `portfolio.js`, `monitor.js` | Added the session, command registry, read-only tree, content extraction, preferences and zoom behavior. |
 | `public/js/terminal/apps/game.js`, `matrix.js`, `vim.js` | Added three on-demand apps. |
 | `public/vendor/zmachine/machine.js`, `notices.txt` | Added the self-hosted interpreter and attribution. |
@@ -22,11 +22,11 @@ The terminal runs in the page. It never starts a system shell. Navigation, the r
 ## Controls
 
 - Enter submits a line. Pasting only edits the input. Use single or double quotes to group words. There are no pipelines, scripting, command substitutions, variable expansion or shell escapes.
-- Up and Down move through history and recover the draft. The browser handles Left, Right, Home, End, Delete, Backspace, selection and copying.
+- Commands wrap onto additional lines as needed. The browser handles arrow keys, Home, End, Delete, Backspace, selection and copying.
 - Tab completes a command or path at the end of the line. An ambiguous match shows choices. An empty line, no match or a repeated unchanged completion lets Tab leave. Shift+Tab moves backward.
 - Ctrl+L clears output. Ctrl+C interrupts ping and apps unless text is selected for copying. **Back to shell** works without a keyboard.
 - Long results start at the submitted command. Scroll to read them. Typing brings the prompt back into view. The log and current directory survive opening apps, resizing and expanding.
-- Shell input is limited to 512 characters. The most recent 100 commands and up to 240 output rows, 64,000 characters and 800 direct child elements of rows are held in memory. Reloading starts a new session. The only storage keys are `giuseppe.terminal.theme`, `giuseppe.terminal.crt` and `giuseppe.terminal.zork.quetzal`. If storage is blocked, preferences work until reload and persistent saves are unavailable.
+- Shell input is limited to 512 characters. There is no command recall. Up to 240 output rows, 64,000 characters and 800 direct child elements of rows are held in memory. Reloading starts a new session. The only storage keys are `giuseppe.terminal.theme` and `giuseppe.terminal.zork.quetzal`. If storage is blocked, preferences work until reload and persistent saves are unavailable.
 
 ## Command reference
 
@@ -34,17 +34,10 @@ Brackets mark optional arguments. All names and paths are case-sensitive.
 
 | Portfolio | Result |
 | --- | --- |
-| `help [command]`, `?` | Clickable command index or individual usage. Entries that need a file show usage on click. |
 | `about` | Introduction and location |
 | `resume` | Open the existing PDF in a new tab |
-| `experience` | All roles, dates and accomplishments |
-| `education` | Education and credentials |
-| `skills` | Technology tags grouped by area |
-| `projects` | Project summaries, public links and full project notes |
-| `contact`, `hire` | Public contacts, with an invitation for `hire` |
-| `github`, `linkedin` | Open the public profiles |
-| `career` | Approximate time in professional roles. Counts distinct calendar months through last month, including test automation and DevOps, excluding the Prudential capstone. |
-| `man giuseppe` | Full résumé as a Unix manual page |
+| `contact`, `hire` | Public email, phone, profile handles and commands, with an invitation for `hire` |
+| `github`, `linkedin` | Print the profile URLs and open them in a new tab |
 
 | Filesystem | Result |
 | --- | --- |
@@ -54,23 +47,24 @@ Brackets mark optional arguments. All names and paths are case-sensitive.
 | `cat file ...` | Read up to eight text files |
 | `tree [path]` | Show the visible subtree |
 | `file path` | Identify the simulated file type |
-| `head [-n N] file`, `tail [-n N] file` | First or last N lines, default 10 |
 | `open path` | Read text, enter a folder, launch an app or follow a registered PDF or profile link |
 
-| System and display | Result |
+| System | Result |
 | --- | --- |
-| `whoami`, `hostname` | Print `guest` or `giuseppe` |
+| `help [command]`, `?` | Grouped command index or individual usage, e.g. `help cat`. |
+| `whoami`, `hostname` | Print `guest` or `local` |
 | `date`, `uptime` | Local browser clock or elapsed time since boot |
 | `uname`, `uname -a` | Fictional kernel and system information |
 | `echo [text]` | Print arguments as plain text |
-| `history` | Current command history, including clicked commands |
-| `clear`, `cls` | Clear output and keep history |
-| `theme`, `theme green`, `theme amber`, `theme white` | Inspect or select a palette |
-| `crt` | Toggle glow, scanlines and vignette |
-| `zoom` | Switch between embedded and expanded views |
 | `reboot` | Reset the session with a brief boot sequence. Use **Skip boot** or press a key. |
 | `exit` | Reset to the welcome screen, minimize and release focus |
-| `license` | Interpreter attribution, font notices and the separate story source license |
+| `license [name]` | List credits or open a notice by name. Try `license interpreter` or `license zork`. |
+
+| Display | Result |
+| --- | --- |
+| `clear`, `cls` | Clear scrollback |
+| `theme`, `theme green`, `theme amber`, `theme white` | Inspect or select a palette |
+| `zoom` | Switch between embedded and expanded views |
 
 ### Hidden commands
 
@@ -81,8 +75,7 @@ These are omitted from the main help list. Networking, Docker, administrative ac
 | `sudo`, `su`, `rm -rf /` | Friendly refusals. No reports or changes. |
 | `sudo hire giuseppe`, `hack` | Two routes to contact details |
 | `coffee`, `java -version` | ASCII espresso and the JVM |
-| `docker ps`, `docker compose up` | Fictional container IDs and startup for the four home lab services |
-| `neofetch` | GC monitor art, skills, career uptime and palette |
+| `docker compose up` | Simulated startup of the four home lab services |
 | `ping localhost` | Four loopback replies or interrupt with Ctrl+C |
 | `matrix` | Canvas rain. Reduced motion shows a static frame. |
 | `vim` | Read-only joke editor. Try `:q`, `:q!`, `:wq` or Escape. |
@@ -121,13 +114,13 @@ These are omitted from the main help list. Networking, Docker, administrative ac
 └── bin/
 ```
 
-A slash marks a directory and an asterisk marks an executable. Both are visual markers. Clicked listings use paths relative to home or root so old listings keep working after a directory change. Paths resolve only against the object in `filesystem.js`. The empty `/bin` is decorative. There is no mapping from shell input to the host filesystem or to fetch URLs.
+A slash marks a directory and an asterisk marks an executable. Both are visual markers. Type `cd` to enter a directory, `cat` to read text, or `./` followed by an executable name to run it. Paths resolve only against the object in `filesystem.js`. The empty `/bin` is decorative. There is no mapping from shell input to the host filesystem or to fetch URLs.
 
 ## Maintenance
 
 All JavaScript paths below are relative to `public/js/terminal/`.
 
-- **Content** comes from `public/index.html`. Keep the existing article structure with a byline, title, introductory paragraph, bullets, skill tags and optional public visit link. `portfolio.js` reads hidden panels too. Project titles become lowercase directory names with punctuation and spaces replaced by hyphens. Keep these names unique. Add skill categories there as needed. Career calculations expect the existing English month abbreviations and date separator.
+- **Content** comes from `public/index.html`. Keep the existing article structure with a byline, title, introductory paragraph, bullets, skill tags and optional public visit link. `portfolio.js` reads hidden panels too. Project titles become lowercase directory names with punctuation and spaces replaced by hyphens. Keep these names unique. Add skill categories there as needed.
 - **Commands** go in `commands.js`. The first word of the usage string is the lookup key. The group controls visibility. Use `null` for hidden commands. The optional last argument lists aliases.
 
 ```js
@@ -136,7 +129,7 @@ register("System", "greet [name]", "Print a greeting.", (shell, args) => {
 }, ["hi"]);
 ```
 
-- **Files** go in the `root` object in `filesystem.js`. For example, `Notes: { "intro.txt": "Hello" }` adds a folder and text file. Use simple names without spaces or shell punctuation. A shortcut takes `{ href: resources.github, type: "Internet shortcut" }`. Only use trusted links defined by the page. Print arbitrary text with `shell.line`. Keep clickable actions restricted to commands and targets you define.
+- **Files** go in the `root` object in `filesystem.js`. For example, `Notes: { "intro.txt": "Hello" }` adds a folder and text file. Use simple names without spaces or shell punctuation. A shortcut takes `{ href: resources.github, type: "Internet shortcut" }`. Only use trusted links defined by the page. Print arbitrary text with `shell.line`.
 - **Apps** have a file such as `apps/demo.js`. Register `["demo", () => import("./apps/demo.js")]` in the `apps` map in `terminal.js`, then add `demo: { app: "demo" }` under Games. The shared host provides a separate log and input, a back button and an abort signal. Use the signal for event listeners, request cancellation and timer cleanup. After every asynchronous load, check `signal.aborted` before updating the view.
 
 ```js
@@ -165,7 +158,7 @@ To install or replace a story in a checkout without these assets, follow these s
 
 1. Supply a trusted raw **version 3 Z-machine** story for which you have web redistribution rights. Put `zork1.z3` in `public/games/zork/`. ZIP, Blorb, source files and disk images are unsupported.
 2. Set `const storyFile = "zork1.z3"` in `apps/game.js`. A different local filename may use letters, numbers, underscores and hyphens with the same suffix. The fixed directory is relative to the module. No command or storage value can change the URL.
-3. Include any notices required for your specific content and link them from `license`. Everything under `public/` is served publicly and included in ZIP exports.
+3. Include any notices required for your specific content and register them in the `notices` map used by `license`. Everything under `public/` is served publicly and included in ZIP exports.
 4. Reload and try `~/Games/zork`, `/home/guest/Games/zork` or `./zork` inside Games. The game receives its own line input. Use the story's save and restore commands where supported. One Quetzal slot is kept per browser origin, and the interpreter checks story identity. **Back to shell**, Escape and Ctrl+C return to the same shell. Set the filename back to `null` and remove the public story to disable distribution.
 
 Consult the [historical source repository](https://github.com/historicalsource/zork1), its [MIT license](https://github.com/historicalsource/zork1/blob/master/LICENSE) and [Microsoft’s release announcement](https://opensource.microsoft.com/blog/2025/11/20/preserving-code-that-shaped-generations-zork-i-ii-and-iii-go-open-source/). Check the provenance and terms of the exact file you supply. This portfolio has no implied endorsement.

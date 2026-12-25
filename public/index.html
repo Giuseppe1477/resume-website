@@ -140,35 +140,27 @@
               >
                 <div class="welcome">
                   <div class="greeting">Welcome to my portfolio!</div>
-                  <div class="hint">Choose a command or type below</div>
-                  <button type="button" disabled>
-                    <b>about</b>
-                    About me
-                  </button>
-                  <button type="button" disabled>
-                    <b>resume</b>
-                    View résumé (PDF)
-                  </button>
-                  <button type="button" disabled>
-                    <b>projects</b>
-                    Explore projects
-                  </button>
-                  <button type="button" disabled>
-                    <b>skills</b>
-                    Technical skills
-                  </button>
-                  <button type="button" disabled>
-                    <b>help</b>
-                    All commands
-                  </button>
+                  <div class="hint">Click the screen to type.</div>
+                  <dl>
+                    <dt>about</dt>
+                    <dd>About me</dd>
+                    <dt>resume</dt>
+                    <dd>View résumé (PDF)</dd>
+                    <dt>contact</dt>
+                    <dd>Get in touch</dd>
+                    <dt>ls</dt>
+                    <dd>List files</dd>
+                    <dt>help</dt>
+                    <dd>List commands</dd>
+                  </dl>
                 </div>
               </div>
               <div class="command-line">
-                <span id="prompt">guest@giuseppe:~$</span>
+                <span id="prompt">guest@local:~$</span>
                 <label>
-                  <input
+                  <textarea
                     id="command"
-                    type="text"
+                    rows="1"
                     aria-label="Terminal command"
                     placeholder=" "
                     maxlength="512"
@@ -178,7 +170,7 @@
                     autocorrect="off"
                     spellcheck="false"
                     disabled
-                  />
+                  ></textarea>
                 </label>
               </div>
             </div>

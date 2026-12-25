@@ -19,7 +19,6 @@ export function storage(key, value) {
 
 const saved = storage("theme");
 if (themes.includes(saved)) screen.dataset.theme = saved;
-screen.classList.toggle("flat", storage("crt") === "off");
 
 export function theme(name) {
   if (name && !themes.includes(name))
@@ -30,12 +29,6 @@ export function theme(name) {
   }
   return "Theme: " + screen.dataset.theme + " (" + themes.join(", ") + ")";
 }
-export function crt() {
-  const state = screen.classList.toggle("flat") ? "off" : "on";
-  storage("crt", state);
-  return "CRT effects " + state;
-}
-
 function fit() {
   if (station.classList.contains("expanded")) {
     const wasTyping = document.activeElement.matches("#command");
@@ -47,7 +40,7 @@ function fit() {
     }
   } else if (
     screen.contains(document.activeElement) &&
-    document.activeElement.matches("input")
+    document.activeElement.matches("input, textarea")
   ) {
     const rect = document.activeElement.getBoundingClientRect();
     const delta = rect.bottom - viewport.offsetTop - viewport.height + 12;

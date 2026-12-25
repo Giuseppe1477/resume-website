@@ -18,34 +18,20 @@ function article(element) {
     ...[...element.querySelectorAll("li")].map((li) => "• " + clean(li)),
     ...(link ? [link] : []),
   ]);
-  return {
-    title,
-    folder,
-    byline,
-    body,
-    link,
-    id: element.id,
-    summary,
-  };
+  return { title, folder, byline, body };
 }
 
 export const jobs = all("#experience article").map(article);
 export const projects = all("#projects article").map(article);
-export const name = read("#name");
-export const role = read(".role");
+const name = read("#name");
+const role = read(".role");
 const address = all("address a");
+const handle = (url) => new URL(url).pathname.split("/").filter(Boolean).at(-1);
 export const resources = {
   resume: document.querySelector(".actions .primary").href,
   github: document.querySelector('header [aria-label="GitHub"]').href,
   linkedin: document.querySelector('header [aria-label="LinkedIn"]').href,
 };
-export const links = new Map(address.map((a) => [clean(a), a.href]));
-for (const url of [
-  ...Object.values(resources),
-  ...projects.map((p) => p.link).filter(Boolean),
-])
-  links.set(url, url);
-
 const tags = [...new Set(all(".tags span").map(clean))];
 const categories = {
   Languages: ["Java", "Bash", "Python", "C#"],
@@ -59,7 +45,7 @@ const categories = {
   "Data & messaging": ["PostgreSQL", "PostGIS", "Kafka"],
   "Build & testing": ["Gradle", "TestNG", "Selenium"],
 };
-export const groups = Object.fromEntries(
+const groups = Object.fromEntries(
   Object.entries(categories).map(([label, names]) => [
     label,
     names.filter((n) => tags.includes(n)),
@@ -77,50 +63,15 @@ export const documents = {
       ([category, list]) => category + "\n" + list.join(", "),
     ),
   ),
-  contact: lines([read(".location"), ...address.map(clean)]),
+  contact: lines([
+    read(".location"),
+    ...address
+      .filter((a) => a.matches('[href^="mailto:"], [href^="tel:"]'))
+      .map(clean),
+    "",
+    "Commands to open in a new tab",
+    "github    @" + handle(resources.github),
+    "linkedin  " + handle(resources.linkedin),
+    "resume    Résumé (PDF)",
+  ]),
 };
-
-// Count unique months of employment. The student capstone is shown separately on the résumé.
-export function career(now = new Date()) {
-  const current = now.getFullYear() * 12 + now.getMonth();
-  const months = new Set();
-  function month(value) {
-    if (value === "Present") return current;
-    const [abbr, year] = value.split(" ");
-    const index = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec"
-      .split(" ")
-      .indexOf(abbr);
-    if (index < 0 || !/^\d{4}$/.test(year))
-      throw Error("Employment dates unavailable");
-    return Number(year) * 12 + index;
-  }
-  for (const job of jobs) {
-    if (job.id === "prudential") continue;
-    const [start, end] = job.byline.split(" · ").at(-1).split(" – ").map(month);
-    for (let n = start; n <= Math.min(current - 1, end); n++) months.add(n);
-  }
-  const years = Math.floor(months.size / 12),
-    rest = months.size % 12;
-  return (
-    "≈ " +
-    years +
-    " year" +
-    (years === 1 ? "" : "s") +
-    (rest ? " " + rest + " month" + (rest === 1 ? "" : "s") : "")
-  );
-}
-
-export function manual() {
-  return sections([
-    "GIUSEPPE(1)  USER COMMANDS  GIUSEPPE(1)",
-    "NAME\n    " + name + " - " + role,
-    "SYNOPSIS\n    giuseppe [--develop] [--debug] [--deploy]",
-    "DESCRIPTION\n" + documents.about,
-    "EXPERIENCE\n" + documents.experience,
-    "TECHNICAL SKILLS\n" + documents.skills,
-    "PROJECTS\n" + sections(projects.map((p) => p.body)),
-    "EDUCATION\n" + documents.education,
-    "SEE ALSO\n    github, linkedin, projects, contact, hire",
-    "AUTHOR\n    " + name,
-  ]);
-}

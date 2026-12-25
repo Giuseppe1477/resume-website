@@ -1,5 +1,6 @@
 import { documents, projects, resources } from "./portfolio.js";
 
+export const hostname = "local";
 export const home = "/home/guest";
 export const short = (path) => path.replace(/^\/home\/guest(?=\/|$)/, "~");
 const root = {
@@ -24,14 +25,14 @@ const root = {
           "Run ./zork here to start a locally supplied Z-machine story. Use Back to shell or Escape to leave.",
       },
       "README.txt":
-        "Welcome! Click an entry or type a command.\nls lists this folder. Try cd Documents, then cat skills.txt.\ncd ~ takes you home. Try tree, help or man giuseppe.\nThis miniature filesystem is read-only.\nP.S. Some files hide from ls.",
+        "Welcome! Type help to list commands.\nls lists this folder. Try cd Documents, then cat skills.txt.\ncd ~ takes you home. Try tree or ls -la.\nThis miniature filesystem is read-only.\nP.S. Some files hide from ls.",
       ".bashrc":
         "# Productivity settings\nalias deploy='coffee first'\n# TODO: teach the shell aliases.",
       ".secret": "Try sudo hire giuseppe. The password is good judgment.",
     },
   },
   etc: {
-    hostname: "giuseppe",
+    hostname,
     "os-release": 'NAME="Giuseppe Linux"\nVERSION="1.0"\nID=giuseppe',
   },
   bin: {},
@@ -96,10 +97,6 @@ function listing(shell, path, node, flags, recursive, prefix = "") {
   for (const [index, [name, child]] of list.entries()) {
     const dir = directory(child);
     const target = directory(node) ? join(path, name) : path;
-    const arg = short(target);
-    const action = child.app
-      ? arg
-      : (dir ? "cd " : child.href ? "open " : "cat ") + arg;
     const shown = dir ? name + "/" : child.app ? name + "*" : name;
     const type = dir ? "directory" : child.app ? "executable" : "regular";
     const output = row ?? shell.line();
@@ -110,7 +107,11 @@ function listing(shell, path, node, flags, recursive, prefix = "") {
         (dir ? "dr-xr-xr-x" : child.app ? "-r-xr-xr-x" : "-r--r--r--") +
           " guest ",
       );
-    output.append(shell.button(shown, action, "entry " + type));
+    const entry = document.createElement("span");
+    entry.className = type;
+    entry.textContent = shown;
+    if (row && index) output.append("  ");
+    output.append(entry);
     if (recursive && dir)
       listing(
         shell,
@@ -124,8 +125,7 @@ function listing(shell, path, node, flags, recursive, prefix = "") {
 }
 
 export function filesystem(shell, cmd, args) {
-  let flags = "",
-    count = 10;
+  let flags = "";
   args = [...args];
   if (cmd === "ls") {
     while (args[0]?.startsWith("-")) {
@@ -133,12 +133,6 @@ export function filesystem(shell, cmd, args) {
       if (!/^-[al]+$/.test(flag)) throw Error("ls: unsupported option " + flag);
       flags += flag;
     }
-  }
-  if ((cmd === "head" || cmd === "tail") && args[0] === "-n") {
-    args.shift();
-    if (!/^\d{1,4}$/.test(args[0]))
-      throw Error(cmd + ": expected a line count");
-    count = Number(args.shift());
   }
   if (!args.length && ["ls", "tree", "cd"].includes(cmd))
     args.push(cmd === "cd" ? "~" : ".");
@@ -175,16 +169,7 @@ export function filesystem(shell, cmd, args) {
       } else {
         if (dir) throw Error("Is a directory");
         if (typeof node !== "string") throw Error("Use open " + target);
-        const lines = node.split("\n");
-        shell.portfolio(
-          cmd === "head"
-            ? lines.slice(0, count).join("\n")
-            : cmd === "tail"
-              ? lines
-                  .slice(lines.length - Math.min(count, lines.length))
-                  .join("\n")
-              : node,
-        );
+        shell.line(node);
       }
     } catch (error) {
       throw Error(

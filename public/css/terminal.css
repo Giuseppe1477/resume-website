@@ -24,10 +24,15 @@
   --exec: #ffe685;
   --error: #ff958f;
   --rule: color-mix(in srgb, var(--ink) 28%, transparent);
-  --glow: 0 0 0.52em color-mix(in srgb, var(--ink) 32%, transparent);
+  /* Always size type against the original glass, even when zoomed. */
+  --embedded: calc(var(--computer-width) * var(--w) / 600);
+  --type-size: clamp(
+    min(13px, var(--embedded) * 0.0475),
+    var(--embedded) * 0.041,
+    19px
+  );
   background: var(--glass);
   color: var(--ink);
-  text-shadow: var(--glow);
   cursor: text;
   user-select: text;
   -webkit-user-select: text;
@@ -48,26 +53,14 @@
   --directory: #9ed9ff;
   --exec: #aaf4c6;
 }
-.screen.flat {
-  --glow: none;
-}
-.screen:not(.flat)::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    repeating-linear-gradient(#0001 0 1px, transparent 1px 3px),
-    radial-gradient(ellipse, transparent 52%, #0004 100%);
-}
 .screen > * {
   font:
-    400 min(4.1cqw, 5.77cqh, 19px)/1.35 Consolas,
+    400 var(--type-size)/1.35 Consolas,
     "Liberation Mono",
     monospace;
 }
 .screen button,
-.screen input {
+.screen :is(input, textarea) {
   font: inherit;
   color: inherit;
   text-shadow: inherit;
@@ -77,8 +70,7 @@
   background: none;
   border-radius: 0;
 }
-.screen button,
-.screen a {
+.screen button {
   cursor: pointer;
   text-align: left;
   overflow-wrap: anywhere;
@@ -86,14 +78,11 @@
   transition: none;
   touch-action: manipulation;
 }
-.screen :is(button:enabled, a):is(:hover, :focus-visible) {
+.screen button:is(:hover, :focus-visible) {
   background: var(--rule);
   color: var(--bright);
   outline: 1px solid var(--muted);
   outline-offset: 0;
-}
-.screen button:disabled {
-  cursor: default;
 }
 .monitor-bar,
 #zoom,
@@ -156,20 +145,18 @@
   margin-bottom: 0.52em;
   font-size: 0.94em;
 }
-.welcome button {
-  display: flex;
-  align-items: center;
-  width: 100%;
+.welcome dl {
+  display: grid;
+  grid-template-columns: 10ch 1fr;
+  margin: 0;
   line-height: 1.56;
 }
-.welcome b {
-  width: 10ch;
+.welcome dt {
+  font-weight: bold;
   color: var(--ink);
 }
-.welcome button::before {
-  content: "›";
-  margin: 0 0.8ch 0 0.2ch;
-  color: var(--muted);
+.welcome dd {
+  margin: 0;
 }
 #prompt,
 .prompt {
@@ -185,17 +172,42 @@
   min-width: 0;
   position: relative;
 }
-.screen input {
+.screen :is(input, textarea) {
   display: block;
   width: 100%;
   color: var(--bright);
   outline: none;
   caret-color: var(--ink);
 }
+#terminal .command-line {
+  align-items: baseline;
+}
+#terminal .command-line label {
+  flex: 1 1 auto;
+  min-width: min(100%, 6ch);
+  max-width: 100%;
+}
+#terminal .command-line label::before {
+  display: block;
+  content: attr(data-draft) " ";
+  visibility: hidden;
+}
+#terminal .command-line label::before,
+#command {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+#command {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  overflow: hidden;
+  resize: none;
+}
 .command-line:focus-within {
   box-shadow: 0 1px var(--rule);
 }
-.command-line label:has(input:placeholder-shown)::after {
+.command-line label:has(:placeholder-shown)::after {
   content: "";
   position: absolute;
   top: 0.12em;
@@ -211,7 +223,7 @@
     opacity: 0;
   }
 }
-.screen input:placeholder-shown {
+.screen :placeholder-shown {
   caret-color: transparent;
 }
 .screen .directory {
@@ -228,28 +240,20 @@
 .screen .muted {
   color: var(--muted);
 }
-.screen .bright,
-.screen a {
+.screen .bright {
   color: var(--bright);
 }
-.screen a {
-  text-decoration: underline;
-  text-underline-offset: 0.14em;
-}
-.screen .suggest {
-  color: var(--bright);
+.screen .category {
+  color: var(--directory);
   font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px dashed var(--rule);
+  margin: 0.55em 0 0.15em;
 }
 .screen .echo {
   margin-top: 0.45em;
   color: var(--bright);
-}
-.screen .entry {
-  margin-right: 1.5ch;
-}
-.screen .entry,
-.screen .suggest {
-  min-height: 1.55em;
 }
 #output:not(:empty) + .command-line {
   margin-top: 0.4em;
@@ -260,9 +264,6 @@ html:has(.station.expanded) {
 }
 .hero:has(.station.expanded) {
   z-index: 10;
-}
-.expanded .screen > * {
-  font-size: min(4.1cqw, 5.77cqh, 23px);
 }
 .station.expanded {
   position: fixed;
@@ -302,18 +303,7 @@ html:has(.station.expanded) {
     box-shadow: inset 0 0 0 1px var(--rule);
   }
 }
-@container (aspect-ratio < 11/10) {
-  .expanded .screen > * {
-    font-size: min(4.6cqw, 19px);
-  }
-  .welcome button {
-    line-height: 2;
-  }
-}
 @container (aspect-ratio > 3/2) {
-  .expanded .screen > * {
-    font-size: 16px;
-  }
   .monitor-bar {
     margin-top: 4px;
     padding-bottom: 2px;
@@ -324,9 +314,6 @@ html:has(.station.expanded) {
   }
 }
 @container (width < 310px) {
-  .screen > * {
-    font-size: 4.75cqw;
-  }
   .monitor-bar {
     margin-top: 1.8cqw;
     padding-bottom: 0.5cqw;
@@ -340,48 +327,21 @@ html:has(.station.expanded) {
   .welcome {
     margin-bottom: 0.24em;
   }
-  .welcome button {
+  .welcome dl {
+    grid-template-columns: 9ch 1fr;
     line-height: 1.65;
-  }
-  .welcome button::before {
-    display: none;
-  }
-  .welcome b {
-    width: 9ch;
   }
   #terminal {
     padding-top: 1.5cqw;
   }
 }
 @media (pointer: coarse) {
-  .screen input:focus {
+  .command-line label:focus-within {
     font-size: max(16px, 1em);
-  }
-  .screen .entry,
-  .screen .suggest {
-    min-height: 24px;
   }
 }
 .station.used .computer {
   animation: none;
-}
-.screen .shortcut {
-  min-height: 24px;
-  font-size: 0.9em;
-  color: var(--muted);
-  text-decoration: underline;
-  padding-inline: 0.25em;
-}
-.screen .shortcuts {
-  display: none;
-}
-@media (pointer: coarse) {
-  #output:not(:has(.welcome:only-child))
-    + .command-line:not(:has(input:focus))
-    .shortcuts {
-    display: flex;
-    gap: 1ch;
-  }
 }
 @media print {
   .station {
@@ -389,41 +349,6 @@ html:has(.station.expanded) {
   }
 }
 
-.screen .containers {
-  font-size: min(3.95cqw, 1em);
-}
-.fetch {
-  display: flex;
-  gap: 1em;
-  flex-direction: column;
-}
-.fetch > span {
-  min-width: 0;
-}
-.fetch > span:first-child {
-  flex: none;
-  white-space: pre;
-}
-.fetch > span:last-child {
-  color: var(--bright);
-}
-.fetch b,
-.fetch strong {
-  color: var(--ink);
-}
-@container (width > 565px) {
-  .fetch {
-    flex-direction: row;
-  }
-}
-.swatches {
-  display: flex;
-  margin-block: 0.7em;
-}
-.swatches i {
-  width: 2ch;
-  height: 1em;
-}
 #application {
   display: flex;
   flex: 1;

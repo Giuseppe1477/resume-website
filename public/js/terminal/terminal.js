@@ -1,12 +1,11 @@
 import { commands, visible } from "./commands.js";
-import { home, short, filesystem, paths } from "./filesystem.js";
-import { links } from "./portfolio.js";
+import { home, hostname, short, filesystem, paths } from "./filesystem.js";
 import { toggle } from "./monitor.js";
 
 const screen = document.querySelector(".screen");
 const terminal = document.querySelector("#terminal");
 const output = terminal.querySelector("#output");
-const input = terminal.querySelector("input");
+const input = terminal.querySelector("#command");
 const prompt = terminal.querySelector("#prompt");
 const welcome = output.querySelector(".welcome");
 const application = screen.querySelector("#application");
@@ -19,21 +18,15 @@ const apps = new Map([
   ["zork", () => import("./apps/game.js")],
 ]);
 
-let index = 0,
-  draft = "",
-  interrupt,
-  controller;
+let interrupt, controller;
 const shell = {
   cwd: home,
-  history: [],
   start: performance.now(),
   line,
-  button,
-  link,
-  portfolio,
   launch,
   open(url, title) {
-    line().append(link(title, url));
+    line("Opening " + title + " in a new tab…", "muted");
+    line(url);
     window.open(url, "_blank", "noopener,noreferrer");
   },
   clear() {
@@ -85,13 +78,12 @@ const shell = {
 
 function reset() {
   shell.cwd = home;
-  shell.history.length = index = 0;
-  draft = input.value = "";
+  setCommand("");
   output.replaceChildren(welcome);
   updatePrompt();
 }
 function updatePrompt() {
-  prompt.textContent = "guest@giuseppe:" + short(shell.cwd) + "$";
+  prompt.textContent = `guest@${hostname}:${short(shell.cwd)}$`;
 }
 function bottom() {
   terminal.scrollTop = terminal.scrollHeight;
@@ -121,30 +113,6 @@ function line(text = "", type = "") {
   output.append(row);
   return row;
 }
-function button(label, action, type = "suggest") {
-  const control = document.createElement("button");
-  control.type = "button";
-  control.className = type;
-  control.textContent = label;
-  control.onclick = () => execute(action, true);
-  return control;
-}
-function link(label, url) {
-  const anchor = document.createElement("a");
-  anchor.href = url;
-  anchor.textContent = label;
-  anchor.target = "_blank";
-  anchor.rel = "noopener noreferrer";
-  return anchor;
-}
-function portfolio(text) {
-  const row = line();
-  for (const [i, part] of text.split("\n").entries()) {
-    if (i) row.append("\n");
-    row.append(links.has(part) ? link(part, links.get(part)) : part);
-  }
-}
-
 function trimOutput() {
   let size = 0,
     rows = 0,
@@ -183,13 +151,18 @@ function parse(raw) {
   return args;
 }
 
-function focusShell() {
-  // Tap navigation should work without opening the on-screen keyboard.
-  const target = matchMedia("(pointer: coarse)").matches ? terminal : input;
-  target.focus({ preventScroll: true });
+// The mirrored text gives the native editor enough space to wrap with the prompt.
+function syncCommand() {
+  input.parentElement.dataset.draft = input.value;
+  delete input.dataset.candidates;
+}
+function setCommand(value) {
+  input.value = value;
+  syncCommand();
+  input.setSelectionRange(value.length, value.length);
 }
 
-function execute(value, clicked = false) {
+function execute(value) {
   if (interrupt || controller || !value.trim()) return;
   const raw = value.slice(0, input.maxLength).trim();
   const row = line("", "echo");
@@ -197,10 +170,7 @@ function execute(value, clicked = false) {
   prefix.className = "prompt";
   prefix.textContent = prompt.textContent + " ";
   row.append(prefix, raw);
-  shell.history.push(raw);
-  if (shell.history.length > 100) shell.history.shift();
-  index = shell.history.length;
-  draft = input.value = "";
+  setCommand("");
   try {
     const [name, ...args] = parse(raw);
     if (name.includes("/")) filesystem(shell, "run", [name]);
@@ -212,7 +182,6 @@ function execute(value, clicked = false) {
   updatePrompt();
   trimOutput();
   if (terminal.hidden) return;
-  if (clicked && raw !== "exit") focusShell();
   bottom();
   // Start long responses at the submitted command. Typing returns to the prompt.
   if (row.isConnected) {
@@ -244,7 +213,9 @@ function complete() {
     line(options.join("  "), "muted");
     trimOutput();
   } else {
-    input.value = (before + prefix).slice(0, input.maxLength);
+    const completion = before + prefix;
+    if (completion.length <= input.maxLength) setCommand(completion);
+    else line("Completion exceeds the input limit.", "error");
   }
   bottom();
   return true;
@@ -304,7 +275,7 @@ function finish(message) {
   application.hidden = true;
   terminal.hidden = false;
   if (message) line(message, "muted");
-  if (focused) focusShell();
+  if (focused) input.focus({ preventScroll: true });
   bottom();
 }
 back.addEventListener("click", () => finish());
@@ -314,7 +285,7 @@ screen.addEventListener("keydown", (event) => {
     event.ctrlKey &&
     event.key.toLowerCase() === "c" &&
     getSelection().isCollapsed &&
-    (!event.target.matches("input") ||
+    (!event.target.matches("input, textarea") ||
       event.target.selectionStart === event.target.selectionEnd);
   if (controller && (event.key === "Escape" || cancel)) {
     event.preventDefault();
@@ -336,7 +307,7 @@ input.addEventListener("keydown", (event) => {
     interrupt ||
     event.altKey ||
     event.metaKey ||
-    event.shiftKey
+    (event.shiftKey && event.key !== "Enter")
   )
     return;
   if (event.ctrlKey) {
@@ -345,24 +316,24 @@ input.addEventListener("keydown", (event) => {
   } else if (event.key === "Enter") execute(input.value);
   else if (event.key === "Tab") {
     if (!complete()) return;
-  } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
-    if (index === shell.history.length) draft = input.value;
-    index = Math.min(
-      shell.history.length,
-      Math.max(0, index + (event.key === "ArrowUp" ? -1 : 1)),
-    );
-    input.value = shell.history[index] ?? draft;
-    input.setSelectionRange(input.value.length, input.value.length);
-    bottom();
   } else return;
   event.preventDefault();
 });
 input.addEventListener("input", () => {
-  delete input.dataset.candidates;
+  // A pasted block stays one editable command until Enter is pressed.
+  if (input.value.includes("\n")) {
+    const cursor = input.selectionStart;
+    input.value = input.value.replace(/\n/g, " ");
+    input.setSelectionRange(cursor, cursor);
+  }
+  syncCommand();
   bottom();
 });
 screen.addEventListener("click", (event) => {
-  if (!getSelection().isCollapsed || event.target.closest("a,button,input"))
+  if (
+    !getSelection().isCollapsed ||
+    event.target.closest("button,input,textarea")
+  )
     return;
   const field = controller
     ? appInput.closest("[hidden]")
@@ -372,16 +343,4 @@ screen.addEventListener("click", (event) => {
   field.focus({ preventScroll: true });
   if (field === input) bottom();
 });
-for (const control of welcome.querySelectorAll("button")) {
-  control.disabled = false;
-  control.onclick = () => execute(control.querySelector("b").textContent, true);
-}
-terminal.tabIndex = -1;
 input.disabled = false;
-const shortcuts = document.createElement("span");
-shortcuts.className = "shortcuts";
-shortcuts.append(
-  button("ls", "ls", "shortcut"),
-  button("help", "help", "shortcut"),
-);
-input.closest(".command-line").append(shortcuts);

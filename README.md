@@ -32,7 +32,7 @@ Run `npm run format` to format the HTML, CSS, and JavaScript. Run `npm run check
 
 ## Computer screen
 
-Click a command on the computer or type `help`. Use **Expand** or `zoom` for a closer view. The shell and its read-only filesystem run entirely in the browser. Portfolio text comes from this page’s HTML.
+Click the computer screen and type `help` at the `guest@local:~$` prompt. Use **Expand** or `zoom` to see more text at the same font size. The shell and its read-only filesystem run entirely in the browser. Portfolio text comes from this page’s HTML.
 
 See the [terminal guide](docs/terminal.md) for commands, Easter eggs, monitor calibration, optional story setup, licenses and browser tests. The interpreter and the separately supplied Zork I story load only on launch.
 

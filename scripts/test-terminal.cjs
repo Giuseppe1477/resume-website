@@ -121,15 +121,41 @@ async function run(browser) {
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await measure();
     if (width < 701) await page.locator(".computer").scrollIntoViewIfNeeded();
+    const font = () =>
+      page.locator("#terminal").evaluate((el) => getComputedStyle(el).fontSize);
+    const embeddedSize = await font();
     await shot(width + "-embedded");
     const scroll = await page.evaluate(() => scrollY);
     await zoom.click();
     await page.mouse.move(0, 0);
     await measure();
+    assert.equal(await font(), embeddedSize);
     await shot(width + "-expanded");
     await press("Escape");
     assert.equal(await zoom.getAttribute("aria-expanded"), "false");
     assert.equal(await page.evaluate(() => scrollY), scroll);
+    for (const [partial, expected] of [
+      ["cat ~/Documents/exp", "cat ~/Documents/experience.txt "],
+      [
+        "cat ~/Projects/mynativeplantlist/R",
+        "cat ~/Projects/mynativeplantlist/README.md ",
+      ],
+    ]) {
+      await field.fill(partial);
+      await press("Tab");
+      assert.equal(await field.inputValue(), expected);
+      assert(
+        await field.evaluate(
+          (el) =>
+            el.selectionEnd === el.value.length &&
+            el.scrollWidth <= el.clientWidth + 1 &&
+            el.scrollHeight <= el.clientHeight + 1 &&
+            el.getBoundingClientRect().bottom <=
+              el.closest(".screen").getBoundingClientRect().bottom,
+        ),
+      );
+    }
+    await field.fill("");
   }
   assert(!requests.some((url) => /vendor|apps|games/.test(url)));
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -138,8 +164,11 @@ async function run(browser) {
     await measure();
   }
   await page.evaluate(() => (document.body.style.zoom = ""));
-  await page.locator(".welcome button").first().click();
-  assert.match(await output.innerText(), /VES LLC/);
+  assert.equal(await page.locator("#prompt").innerText(), "guest@local:~$");
+  await page.locator(".welcome dt").first().click();
+  assert(await field.evaluate((el) => el.matches(":focus")));
+  assert.doesNotMatch(await output.innerText(), /VES LLC/);
+  await check("about", /VES LLC/);
   await page.locator("h1 span").click();
   assert(!(await field.evaluate((el) => el.matches(":focus"))));
   await page.locator(".monitor-bar strong").click();
@@ -148,22 +177,20 @@ async function run(browser) {
     ["help", /Filesystem/],
     ["help cd", /Change directory/],
     ["about", /Parrish/],
-    ["experience", /Prudential/],
-    ["education", /New Jersey/],
-    ["skills", /Hibernate/],
+    ["cat Documents/experience.txt", /Prudential/],
+    ["cat Documents/education.txt", /New Jersey/],
+    ["cat Documents/skills.txt", /Hibernate/],
     ["contact", /@thecelentanos/],
-    ["projects", /Homelab/],
     ["hire", /engineering role/],
-    ["man giuseppe", /SYNOPSIS[\s\S]*AUTHOR/],
-    ["career", /year/],
+    ["man giuseppe", /command not found/],
     ["whoami", /^guest$/],
-    ["hostname", /^giuseppe$/],
+    ["hostname", /^local$/],
     ["date", /GMT/],
     ["uptime", /up /],
-    ["history", /skills/],
+    ["history", /command not found/],
     ["echo 'a b' \"c d\"", /^a b c d$/],
     ["uname", /^Linux$/],
-    ["uname -a", /GNU/],
+    ["uname -a", /Linux local .*GNU/],
     ["license", /MIT/],
     ["pwd", /^\/home\/guest$/],
     ["ls", /Desktop/],
@@ -174,8 +201,8 @@ async function run(browser) {
     ["file Games/zork", /executable/],
     ["cat .bashrc .secret", /sudo hire/],
     ["open README.txt", /read-only/],
-    ["head -n 1 README.txt", /^Welcome!.*$/],
-    ["tail -n 1 README.txt", /^P.S./],
+    ["head -n 1 README.txt", /command not found/],
+    ["tail -n 1 README.txt", /command not found/],
     ["cat Projects/homelab/README.md", /Rocky/],
     ["cat Projects/mynativeplantlist/README.md", /PostGIS/],
     ["cd invalid", /No such file/],
@@ -190,9 +217,8 @@ async function run(browser) {
     ["sudo hire giuseppe", /EXCESSIVE/],
     ["rm -rf /", /Nice try/],
     ["coffee", /JVM/],
-    ["docker ps", /seerr/],
-    ["docker compose up", /4\/4/],
-    ["neofetch", /giuseppe@portfolio/],
+    ["docker ps", /Usage: docker compose up/],
+    ["docker compose up", /4\/4[\s\S]*seerr/],
     ["ping example.org", /only localhost/],
     ["hello", /Hello, World/],
     ["42", /universe/],
@@ -208,12 +234,44 @@ async function run(browser) {
     ["theme amber", /Theme: amber/],
     ["theme white", /Theme: white/],
     ["theme green", /Theme: green/],
-    ["crt", /off/],
-    ["crt", /on/],
+    ["crt", /command not found/],
     ["echo <img src=x onerror=alert(1)>", /<img/],
     ["echo javascript:alert(2)", /javascript:/],
   ];
   for (const pair of cases) await check(...pair);
+  const removed = [
+    "experience",
+    "education",
+    "skills",
+    "projects",
+    "career",
+    "neofetch",
+  ];
+  for (const name of removed) await check(name, /command not found/);
+  await type("help");
+  assert.deepEqual(
+    await output
+      .locator(".category")
+      .evaluateAll((rows) => rows.slice(-4).map((row) => row.textContent)),
+    ["Portfolio", "Filesystem", "System", "Display"],
+  );
+  const groups = await output
+    .locator(".category")
+    .evaluateAll((rows) =>
+      rows
+        .slice(-4)
+        .map((row) => row.nextElementSibling.textContent.split(/\s+/)),
+    );
+  assert.deepEqual(
+    groups.map((names) => names.includes("help")),
+    [false, false, true, false],
+  );
+  assert(!groups.flat().some((name) => removed.includes(name)));
+  assert.equal(await output.locator("button, a").count(), 0);
+  await check(
+    "contact",
+    /github +@Giuseppe1477[\s\S]*linkedin +giuseppe-celentano/,
+  );
   assert.equal(
     await output.locator("img,script,[href^='javascript:']").count(),
     0,
@@ -229,6 +287,7 @@ async function run(browser) {
     "linkedin",
     "open ~/Desktop/resume.pdf",
     "open Desktop/github.url",
+    "license zork",
   ])
     await type(key);
   const urls = await page.evaluate(() => window.opened);
@@ -240,6 +299,7 @@ async function run(browser) {
       "https://www.linkedin.com/in/giuseppe-celentano/",
       base + "Giuseppe-Celentano-Resume.pdf",
       "https://github.com/Giuseppe1477",
+      "games/zork/LICENSE.txt",
     ],
   );
   assert(urls.every((args) => args[2].includes("noopener")));
@@ -253,9 +313,9 @@ async function run(browser) {
   await page.keyboard.insertText("echo pasted\nwhoami");
   assert.equal(await output.innerText(), "");
   assert.match(await field.inputValue(), /^echo pasted ?whoami$/);
-  await field.fill("ski");
+  await field.fill("hel");
   await press("Tab");
-  assert.equal(await field.inputValue(), "skills ");
+  assert.equal(await field.inputValue(), "help ");
   await field.fill("cd D");
   await press("Tab");
   await press("Tab");
@@ -269,7 +329,7 @@ async function run(browser) {
   assert.equal(await field.inputValue(), "cat experience.txt ");
   await press("Enter");
   await press("ArrowUp");
-  assert.equal(await field.inputValue(), "cat experience.txt");
+  assert.equal(await field.inputValue(), "");
   await press("ArrowDown");
   assert.equal(await field.inputValue(), "");
   await field.fill("abc");
@@ -288,12 +348,19 @@ async function run(browser) {
   await check("pwd", /Projects/);
   await type("cd ..");
   await type("cd /etc");
-  await check("cat hostname", /^giuseppe$/);
+  await check("cat hostname", /^local$/);
   await type("cd ~");
   await type("ls");
   await output.getByText("Documents/", { exact: true }).last().click();
+  await check("pwd", /^\/home\/guest$/);
+  await type("cd Documents");
   await type("ls");
   await output.getByText("skills.txt", { exact: true }).last().click();
+  assert.equal(
+    await output.locator(".echo").last().textContent(),
+    "guest@local:~/Documents$ ls",
+  );
+  await type("cat skills.txt");
   assert.match(await output.innerText(), /Spring Boot/);
   await type("cd ~/Games");
   await type("ls");
@@ -306,6 +373,8 @@ async function run(browser) {
     await press("Enter");
   };
   await output.locator(".executable").last().click();
+  assert(await field.isVisible());
+  await type("./zork");
   await game.waitFor();
   assert.match(await page.locator(".app-output").innerText(), /Release 119/);
   await play("save");
@@ -334,8 +403,10 @@ async function run(browser) {
   assert(!/restore|look/.test(await output.innerText()));
   await type("zoom");
   assert.equal(await zoom.getAttribute("aria-expanded"), "true");
-  await type("neofetch");
-  await shot("neofetch");
+  await type("clear");
+  await page.mouse.move(0, 0);
+  await type("help");
+  await shot("help");
   await type("zoom");
   assert.equal(await zoom.getAttribute("aria-expanded"), "false");
   await zoom.click();
@@ -385,26 +456,19 @@ async function run(browser) {
     }
   });
   assert((await output.locator(":scope>div").count()) <= 240);
-  await type("history");
-  assert.equal(
-    (await output.locator("div").last().innerText()).split("\n").length,
-    100,
-  );
   await type("theme amber");
-  await type("crt");
   await page.reload();
   assert.equal(
-    await page.locator(".screen.flat").getAttribute("data-theme"),
+    await page.locator(".screen").getAttribute("data-theme"),
     "amber",
   );
   assert.doesNotMatch(await output.innerText(), /echo/);
   await page.evaluate(() => {
     localStorage.setItem("giuseppe.terminal.theme", "oops");
-    localStorage.setItem("giuseppe.terminal.crt", "oops");
   });
   await page.reload();
   assert.equal(
-    await page.locator(".screen:not(.flat)").getAttribute("data-theme"),
+    await page.locator(".screen").getAttribute("data-theme"),
     "green",
   );
 
@@ -467,7 +531,7 @@ async function run(browser) {
   );
   await page.reload();
   await check("theme white", /white/);
-  await check("crt", /off/);
+  await check("theme", /white/);
   await page.locator(".actions .secondary").click();
   assert(page.url().endsWith("#projects"));
   await page.locator(".choices a[href='#homelab']").click();
@@ -546,19 +610,18 @@ async function run(browser) {
   phone.setDefaultTimeout(4500);
   phone.on("pageerror", (e) => errors.push(e.message));
   await phone.goto(base);
-  await phone.locator(".welcome button").last().tap();
+  await phone.locator(".hint").tap();
   assert.equal(
     await phone.evaluate(() => document.activeElement.id),
-    "terminal",
+    "command",
   );
-  await phone
-    .locator("button.suggest")
-    .filter({ hasText: /^skills$/ })
-    .tap();
-  await phone.locator(".shortcut").first().tap();
-  await phone.locator(".directory").filter({ hasText: "Documents" }).tap();
-  await phone.locator(".shortcut").first().tap();
-  await phone.getByText("contact.txt", { exact: true }).tap();
+  const mobileInput = phone.locator("#command");
+  await mobileInput.fill("cd Documents");
+  await phone.keyboard.press("Enter");
+  await mobileInput.fill("cat con");
+  await phone.keyboard.press("Tab");
+  assert.equal(await mobileInput.inputValue(), "cat contact.txt ");
+  await phone.keyboard.press("Enter");
   assert.match(await phone.locator("#output").innerText(), /thecelentanos/);
   await phone.locator("#zoom").tap();
   await phone.locator("#command").tap();
