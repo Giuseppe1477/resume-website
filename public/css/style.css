@@ -89,87 +89,97 @@ svg {
   background: #ffceba;
 }
 
-/* The landscape extends behind the header. */
-.sky {
+/* Layer rounded surfaces around the computer and leave the text area quiet. */
+.hero {
+  --computer-width: min(48.5vw, 670px);
+  --computer-height: calc(var(--computer-width) * 450 / 600);
+  --computer-center: min(72.5%, calc(50% + 310px));
+  --text-shade: linear-gradient(
+    90deg,
+    var(--page) 20%,
+    #191625cf 40%,
+    transparent 57%
+  );
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #1d172f;
+  background: radial-gradient(
+    ellipse 60% 90% at var(--computer-center) 42%,
+    #4f3661,
+    var(--page) 90%
+  );
 }
-.scenery {
+.layers {
   position: absolute;
-  inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    radial-gradient(
-      ellipse 39% 34% at 63% 76%,
-      #ffe4a5 1%,
-      #ffa474 35%,
-      transparent 95%
-    ),
-    radial-gradient(
-      ellipse 65% 79% at 84% 79%,
-      #ff747f 15%,
-      #9a548f 47%,
-      #554588 74%,
-      transparent 100%
-    ),
-    linear-gradient(115deg, #191625, #251d41 44%, #403269);
+  width: var(--computer-width);
+  aspect-ratio: 1;
+  top: 50%;
+  left: var(--computer-center);
+  transform: translate(-50%, -50%);
 }
-.scenery::before {
+.layers span {
+  position: absolute;
+  transform-origin: top left;
+  transform: rotate(-32deg);
+  box-shadow:
+    inset 0 2px 1px #ffebff26,
+    0 16px 42px #170e304d;
+}
+.layers .lavender {
+  left: -23%;
+  top: 30%;
+  width: 135%;
+  height: 78%;
+  border-radius: 21% / 36%;
+  background: linear-gradient(135deg, #9c82d4, #624580 44%, #362945);
+}
+.layers .coral {
+  left: -26%;
+  top: 73%;
+  width: 113%;
+  height: 54%;
+  border-radius: 15% / 32%;
+  background: linear-gradient(160deg, #ffbd98, #de819e 33%, #863f74 76%);
+}
+.layers .plum {
+  left: 61%;
+  top: 52%;
+  width: 104%;
+  height: 80%;
+  border-radius: 25% / 33%;
+  background: linear-gradient(155deg, #af85cc, #67488f 32%, #302540 73%);
+}
+.hero::after {
   content: "";
   position: absolute;
-  inset: 75% 0 0;
-  z-index: 1;
-  clip-path: polygon(30% 100%, 66% 15%, 100% 0, 100% 100%);
-  background: linear-gradient(175deg, #cd7390 4%, #452648 33%, var(--page) 74%);
-}
-.scenery::after {
-  content: "";
-  position: absolute;
-  z-index: 3;
+  z-index: -1;
+  pointer-events: none;
   inset: 0;
   background:
-    linear-gradient(
-      90deg,
-      #191625 0%,
-      #191625ec 17%,
-      #191625bf 32%,
-      #19162500 65%
-    ),
-    linear-gradient(180deg, #16112452, transparent 24%);
-}
-.scenery canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.laptop {
-  position: absolute;
-  z-index: 2;
-  left: min(75%, calc(50% + 425px));
-  bottom: 7%;
-  width: min(37vw, 510px);
-  transform: translateX(-50%);
-}
-.laptop::before {
-  position: absolute;
-  content: "";
-  left: 0;
-  bottom: 2%;
-  width: 106%;
-  height: 17%;
-  background: radial-gradient(ellipse closest-side, #140e23 22%, #140e2300);
-  transform: rotate(3deg);
-}
-.laptop img {
-  display: block;
-  width: 100%;
-  filter: drop-shadow(0 18px 16px #31123738);
+    var(--text-shade),
+    linear-gradient(180deg, #191625b8, transparent 32% 73%, var(--page));
 }
 
+/* Match the 600 × 450 viewBox and the glass cutout in computer.svg. */
+.computer {
+  position: absolute;
+  left: var(--computer-center);
+  bottom: 32px;
+  width: var(--computer-width);
+  height: var(--computer-height);
+  transform: translateX(-50%);
+  background: url(../images/computer.svg) center / contain no-repeat;
+  filter: drop-shadow(0 14px 10px #140e2380);
+}
+.computer::before {
+  position: absolute;
+  content: "";
+  z-index: -1;
+  inset: 100% -4% -5%;
+  background: radial-gradient(ellipse closest-side, #100b20, transparent);
+}
 /* Navigation and links */
 header,
 .role,
@@ -286,6 +296,14 @@ a:active,
 /* Intro */
 .intro {
   padding-block: clamp(38px, 3.4vw, 64px) clamp(66px, 6.5vw, 105px);
+}
+@media screen and (width > 700px) {
+  .intro {
+    min-height: calc(var(--computer-height) + 56px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
 }
 .role {
   gap: 10px;
@@ -614,7 +632,7 @@ address a:hover,
   .actions {
     animation-delay: 0.22s;
   }
-  .laptop {
+  .computer {
     transition: translate 0.9s var(--ease);
     animation: arrive 1.25s var(--ease);
   }
@@ -634,6 +652,16 @@ address a:hover,
   }
 }
 @media (max-width: 1050px) {
+  .hero {
+    --computer-width: 47vw;
+    --computer-center: 74.5%;
+    --text-shade: linear-gradient(
+      90deg,
+      var(--page) 32%,
+      #191625c9 50%,
+      transparent 65%
+    );
+  }
   .wrap {
     width: 89%;
   }
@@ -656,15 +684,6 @@ address a:hover,
   }
 }
 @media (max-width: 880px) {
-  .scenery::after {
-    background: linear-gradient(
-      90deg,
-      #191625 0%,
-      #191625d4 33%,
-      #19162580 52%,
-      transparent 68%
-    );
-  }
   .secondary {
     background: #281b395e;
   }
@@ -672,7 +691,7 @@ address a:hover,
     height: 74px;
   }
   .intro p {
-    max-width: 53%;
+    max-width: 50%;
   }
   .pill {
     font-size: 0.94rem;
@@ -680,9 +699,12 @@ address a:hover,
   .intro {
     padding-block: 34px 60px;
   }
-  .laptop {
-    left: 76%;
-    width: 42vw;
+  .hero {
+    --computer-width: 46vw;
+    --computer-center: 75%;
+  }
+  .computer {
+    bottom: 10%;
   }
   .collection {
     grid-template-columns: 1fr;
@@ -723,26 +745,30 @@ address a:hover,
     gap: 7px;
     font-size: 0.9rem;
   }
-  .scenery {
-    top: auto;
-    height: clamp(310px, 74vw, 450px);
-  }
-  .scenery:after {
-    background: linear-gradient(#191625 0%, transparent 30%);
-  }
-  .scenery:before {
-    clip-path: polygon(0 52%, 66% 15%, 100% 0, 100% 100%, 0 100%);
-  }
-  .sky {
+  .hero {
+    --computer-width: min(96vw, 540px);
+    --computer-center: 50%;
     background: var(--page);
   }
-  .laptop {
-    bottom: 6%;
-    left: 57%;
-    width: min(71vw, 385px);
+  .layers {
+    top: auto;
+    bottom: 0;
+    transform: translateX(-50%);
+  }
+  .hero::after {
+    background: linear-gradient(
+      0deg,
+      var(--page),
+      transparent calc(var(--computer-width) * 0.18)
+        calc(var(--computer-width) * 0.7),
+      var(--page) var(--computer-width)
+    );
+  }
+  .computer {
+    bottom: 20px;
   }
   .intro {
-    padding-block: 24px clamp(262px, 66vw, 412px);
+    padding-block: 24px calc(var(--computer-height) + 48px);
   }
   h1 {
     font-size: clamp(3.4rem, 14.5vw, 4.6rem);
@@ -855,14 +881,15 @@ address a:hover,
     width: auto;
     height: auto;
   }
-  .sky {
+  .hero {
     overflow: visible;
   }
   header.wrap,
   .toolbar,
   .choices,
   .actions,
-  .scenery,
+  .layers,
+  .computer,
   .back {
     display: none;
   }

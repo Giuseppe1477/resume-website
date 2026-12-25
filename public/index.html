@@ -18,8 +18,10 @@
       crossorigin
     />
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/terminal.css" />
     <script defer src="js/main.js"></script>
-    <script defer src="js/landscape.js"></script>
+    <script defer src="js/computer.js"></script>
+    <script type="module" src="js/terminal/terminal.js"></script>
   </head>
   <body id="top">
     <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -44,10 +46,11 @@
       </symbol>
     </svg>
 
-    <div class="sky">
-      <div class="scenery" aria-hidden="true">
-        <canvas id="horizon"></canvas>
-        <div class="laptop"><img src="images/laptop.svg" alt="" /></div>
+    <div class="hero">
+      <div class="layers" aria-hidden="true">
+        <span class="lavender"></span>
+        <span class="coral"></span>
+        <span class="plum"></span>
       </div>
       <header class="wrap">
         <a class="logo" href="#top" aria-label="Giuseppe Celentano, home">
@@ -106,6 +109,105 @@
           </a>
         </div>
       </section>
+      <div
+        class="station"
+        role="region"
+        aria-label="Interactive portfolio terminal"
+      >
+        <div class="computer">
+          <div class="screen" data-theme="green">
+            <div class="monitor-bar">
+              <strong>Giuseppe Linux 1.0</strong>
+              <button
+                type="button"
+                id="zoom"
+                hidden
+                aria-expanded="false"
+                aria-controls="terminal"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" />
+                </svg>
+                <span>Expand</span>
+              </button>
+            </div>
+            <div id="terminal">
+              <div
+                id="output"
+                role="log"
+                aria-label="Terminal output"
+                aria-live="polite"
+              >
+                <div class="welcome">
+                  <div class="greeting">Welcome to my portfolio!</div>
+                  <div class="hint">Choose a command or type below</div>
+                  <button type="button" disabled>
+                    <b>about</b>
+                    About me
+                  </button>
+                  <button type="button" disabled>
+                    <b>resume</b>
+                    View résumé (PDF)
+                  </button>
+                  <button type="button" disabled>
+                    <b>projects</b>
+                    Explore projects
+                  </button>
+                  <button type="button" disabled>
+                    <b>skills</b>
+                    Technical skills
+                  </button>
+                  <button type="button" disabled>
+                    <b>help</b>
+                    All commands
+                  </button>
+                </div>
+              </div>
+              <div class="command-line">
+                <span id="prompt">guest@giuseppe:~$</span>
+                <label>
+                  <input
+                    id="command"
+                    type="text"
+                    aria-label="Terminal command"
+                    placeholder=" "
+                    maxlength="512"
+                    enterkeyhint="send"
+                    autocapitalize="off"
+                    autocomplete="off"
+                    autocorrect="off"
+                    spellcheck="false"
+                    disabled
+                  />
+                </label>
+              </div>
+            </div>
+            <div id="application" hidden>
+              <div class="app-bar">
+                <span></span>
+                <button type="button">Back to shell</button>
+              </div>
+              <div class="app-output" role="log" aria-live="polite"></div>
+              <div class="command-line">
+                <span>&gt;</span>
+                <label>
+                  <input
+                    type="text"
+                    aria-label="Application input"
+                    maxlength="128"
+                    placeholder=" "
+                    enterkeyhint="send"
+                    autocapitalize="off"
+                    autocomplete="off"
+                    autocorrect="off"
+                    spellcheck="false"
+                  />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
     <main class="wrap" id="work">
       <div class="toolbar">
